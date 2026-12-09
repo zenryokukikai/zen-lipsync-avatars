@@ -14,7 +14,7 @@
 ## 組み込み方
 
 ```sh
-npm i github:zenryokukikai/zen-lipsync#v1.5.2 github:zenryokukikai/zen-lipsync-avatars#v1.2.2
+npm i github:zenryokukikai/zen-lipsync#v1.6.2 github:zenryokukikai/zen-lipsync-avatars#v1.3.0
 ```
 
 ```js
@@ -23,7 +23,16 @@ const avatar = await create({ container: document.getElementById('avatar'), asse
 await avatar.speak({ pcm, sampleRate });   // モノラルの Float32Array
 ```
 
-ブラウザ・React・Node.js（MP4・配信）・ZEN-TTS・会話の、そのまま動く例は [組み込みガイド](https://github.com/zenryokukikai/zen-lipsync/blob/v1.5.2/docs/GUIDE.md)、関数の一覧は [API](https://github.com/zenryokukikai/zen-lipsync/blob/v1.5.2/docs/API.md)。
+ブラウザ・React・Node.js（MP4・配信）・ZEN-TTS・会話の、そのまま動く例は [組み込みガイド](https://github.com/zenryokukikai/zen-lipsync/blob/v1.6.2/docs/GUIDE.md)、関数の一覧は [API](https://github.com/zenryokukikai/zen-lipsync/blob/v1.6.2/docs/API.md)。
+
+## 1.3.0 の変更
+
+- 全力 マリン（普段・怒り）・全力 ハシロウ（普段・怒り）・全力 キッカ（普段）を作り直しました。顔ぶれ・ファイルの形は 1.2.2 と同じです。
+- 待機映像を、元の動画から正しい色（BT.709）で作り直しました。今までの待機映像は色の変換がずれていて、肌が少し赤く明るく見えていました。顔の色が、元の撮影に近くなります。
+- 口元のモデルを、新しい待機映像に合わせて学習し直しました。口元とまわりの肌の色・明るさの境目が出にくくなり、鼻の下の横一直線の境目もなくなりました。
+- 口の開き具合の設定（`mouthOpen`）に使う向き（`mouth_open_dir.f32`）を、作り直したモデルで測り直しました。
+- ZEN-LipSync 1.6.2 以降で使ってください（1.5.x でも読み込めますが、Node で描くと口元が待機映像より少し明るく見えることがあります。1.6.2 で直りました）。
+- 前のバージョンに戻すときは、`#v1.3.0` を `#v1.2.2` にしてください。
 
 ## 1.2.2 の変更
 
@@ -75,13 +84,13 @@ await avatar.speak({ pcm, sampleRate });   // モノラルの Float32Array
 | [zenryokukikai/zen-lipsync-avatars](https://github.com/zenryokukikai/zen-lipsync-avatars)（このリポジトリ） | アバター「全力 マリン」「全力 ハシロウ」「全力 キッカ」のモデルと素材、デモ、使い方の例 |
 | [zenryokukikai/zen-lipsync](https://github.com/zenryokukikai/zen-lipsync) | ZEN-LipSync の SDK（`@zenryokukikai/zen-lipsync`） |
 | [zenryokukikai/zen-tts](https://github.com/zenryokukikai/zen-tts) | ZEN-TTS 本体：4 人分の声のモデル、ブラウザ用と Node 用の実行部分 |
-| [Zenryokukikai/zen-lipsync](https://huggingface.co/Zenryokukikai/zen-lipsync)（Hugging Face） | このリポジトリの `avatars/`（3 人のアバターパック）と同じファイル。`v1.2.0` のタグで、バイト単位で同じです |
+| [Zenryokukikai/zen-lipsync](https://huggingface.co/Zenryokukikai/zen-lipsync)（Hugging Face） | アバター 1.2.0 のアバターパック（`v1.2.0` のタグで、このリポジトリの 1.2.0〜1.2.2 の `avatars/` とバイト単位で同じ）。1.3.0 はこのリポジトリから入れてください |
 
-GitHub のリポジトリを指定して入れます（`v1.2.2` のタグで固定）。
+GitHub のリポジトリを指定して入れます（`v1.3.0` のタグで固定）。
 
 ```sh
-npm i github:zenryokukikai/zen-lipsync-avatars#v1.2.2
-npm i github:zenryokukikai/zen-lipsync#v1.5.2
+npm i github:zenryokukikai/zen-lipsync-avatars#v1.3.0
+npm i github:zenryokukikai/zen-lipsync#v1.6.2
 ```
 
 ## 入れ方
@@ -90,15 +99,15 @@ npm i github:zenryokukikai/zen-lipsync#v1.5.2
 
 ```sh
 # npm
-npm i github:zenryokukikai/zen-lipsync-avatars#v1.2.2
+npm i github:zenryokukikai/zen-lipsync-avatars#v1.3.0
 # pnpm
-pnpm add github:zenryokukikai/zen-lipsync-avatars#v1.2.2
+pnpm add github:zenryokukikai/zen-lipsync-avatars#v1.3.0
 # yarn
-yarn add github:zenryokukikai/zen-lipsync-avatars#v1.2.2
+yarn add github:zenryokukikai/zen-lipsync-avatars#v1.3.0
 ```
 
 - このリポジトリは、アバターの素材と例の集まりです。ふつうは、リポジトリを取ってきて、`pnpm install` で開発用の道具を入れます（下の「動かす」）。
-- リポジトリの中の SDK は、タグで固定しています（`package.json` の `github:zenryokukikai/zen-lipsync#v1.5.2`）。アバターパックの形式 3 は SDK 1.5.0 以降で読めます。
+- リポジトリの中の SDK は、タグで固定しています（`package.json` の `github:zenryokukikai/zen-lipsync#v1.6.2`）。アバターパックの形式 3 は SDK 1.5.0 以降で読めます。アバター 1.3.0 は SDK 1.6.2 以降で使ってください（1.5.x でも読み込めますが、Node で描くと口元が待機映像より少し明るく見えることがあります）。
 - 使う Node.js は 26.12.1 です（`.mise.toml` で固定）。
 - 音声合成のモデルは、`pnpm fetch-tts-models` で取ってきます（下のとおり）。
 
